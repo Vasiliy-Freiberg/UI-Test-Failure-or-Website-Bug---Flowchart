@@ -1,3 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Test Failure Flowchart</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+  <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-4xl">
+    <h1 class="text-2xl font-bold text-center text-gray-800 mb-4">UI Test Failure Diagnostic Flowchart</h1>
+    <div class="mermaid">
 flowchart TD
     A[🚨 UI Test Failed] --> B{What type of error?}
     
@@ -82,3 +95,12 @@ flowchart TD
     style L1 fill:#ffd93d,stroke:#fab005,color:#000
     style L2 fill:#74c0fc,stroke:#339af0,color:#000
     style L3 fill:#51cf66,stroke:#37b24d,color:#fff
+
+        </div>
+    <p class="text-center text-gray-600 mt-4">Flowchart for diagnosing UI test failures</p>
+  </div>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+  </script>
+</body>
+</html>
