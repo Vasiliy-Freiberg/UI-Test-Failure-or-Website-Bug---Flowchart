@@ -1,0 +1,84 @@
+flowchart TD
+    A[🚨 UI Test Failed] --> B{What type of error?}
+    
+    B --> C1[❌ Locator not found]
+    C1 --> C2[Fragile/incorrect selector<br/>DOM structure changed]
+    C2 --> C3[✅ Inspect DOM in DevTools<br/>Replace with getByRole/getByTestId]
+    
+    B --> D1[⏳ Timeout exceeded]
+    D1 --> D2[Element loads later<br/>than expected]
+    D2 --> D3[✅ Add await expect.toBeVisible<br/>or page.waitForURL]
+    
+    B --> E1[🔄 Flaky/inconsistent]
+    E1 --> E2[Synchronization issues<br/>timing/race conditions]
+    E2 --> E3[✅ Re-run test multiple times<br/>Add waits, check environment speed]
+    
+    B --> F1[🖥️ Manual reproduction possible]
+    F1 --> F2[Website bug]
+    F2 --> F3[✅ Reproduce manually in browser<br/>Record steps for bug report]
+    
+    B --> G1[🤖 Only fails in automation]
+    G1 --> G2[Test script issue]
+    G2 --> G3[✅ Verify selectors, waits<br/>and test data]
+    
+    B --> H1[📜 Assertion failed]
+    H1 --> H2[Business logic mismatch<br/>or incorrect expectation]
+    H2 --> H3[✅ Compare with requirements<br/>Check test relevance]
+    
+    B --> I1[🌐 HTTP 4xx/5xx errors]
+    I1 --> I2[Backend issue]
+    I2 --> I3[✅ Inspect API requests<br/>Check service availability]
+    
+    B --> J1[⚡ JavaScript errors]
+    J1 --> J2[Frontend bug]
+    J2 --> J3[✅ Check Console tab<br/>in DevTools]
+    
+    B --> K1[📷 UI bug in screenshot]
+    K1 --> K2[Website bug<br/>404/blank page/wrong text]
+    K2 --> K3[✅ Compare with expected UI<br/>per specification]
+    
+    B --> L1[🏗️ Only fails on CI]
+    L1 --> L2[Environment/config issue]
+    L2 --> L3[✅ Check CI config, browser versions<br/>test data differences]
+    
+    style A fill:#ff6b6b,stroke:#c92a2a,color:#fff
+    
+    style C1 fill:#ffd93d,stroke:#fab005,color:#000
+    style C2 fill:#ff8cc8,stroke:#d6336c,color:#000
+    style C3 fill:#51cf66,stroke:#37b24d,color:#fff
+    
+    style D1 fill:#ffd93d,stroke:#fab005,color:#000
+    style D2 fill:#ff8cc8,stroke:#d6336c,color:#000
+    style D3 fill:#51cf66,stroke:#37b24d,color:#fff
+    
+    style E1 fill:#ffd93d,stroke:#fab005,color:#000
+    style E2 fill:#ff8cc8,stroke:#d6336c,color:#000
+    style E3 fill:#51cf66,stroke:#37b24d,color:#fff
+    
+    style F1 fill:#ffd93d,stroke:#fab005,color:#000
+    style F2 fill:#ff8cc8,stroke:#d6336c,color:#000
+    style F3 fill:#51cf66,stroke:#37b24d,color:#fff
+    
+    style G1 fill:#ffd93d,stroke:#fab005,color:#000
+    style G2 fill:#74c0fc,stroke:#339af0,color:#000
+    style G3 fill:#51cf66,stroke:#37b24d,color:#fff
+    
+    style H1 fill:#ffd93d,stroke:#fab005,color:#000
+    style H2 fill:#ff8cc8,stroke:#d6336c,color:#000
+    style H3 fill:#51cf66,stroke:#37b24d,color:#fff
+    
+    style I1 fill:#ffd93d,stroke:#fab005,color:#000
+    style I2 fill:#ff8cc8,stroke:#d6336c,color:#000
+    style I3 fill:#51cf66,stroke:#37b24d,color:#fff
+    
+    style J1 fill:#ffd93d,stroke:#fab005,color:#000
+    style J2 fill:#ff8cc8,stroke:#d6336c,color:#000
+    style J3 fill:#51cf66,stroke:#37b24d,color:#fff
+    
+    style K1 fill:#ffd93d,stroke:#fab005,color:#000
+    style K2 fill:#ff8cc8,stroke:#d6336c,color:#000
+    style K3 fill:#51cf66,stroke:#37b24d,color:#fff
+    
+    style L1 fill:#ffd93d,stroke:#fab005,color:#000
+    style L2 fill:#74c0fc,stroke:#339af0,color:#000
+    style L3 fill:#51cf66,stroke:#37b24d,color:#fff
